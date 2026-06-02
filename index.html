@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>C4 Fitness Admin</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+header {
+  background:black;
+  padding:15px;
+  text-align:center;
+  border-bottom:2px solid yellow;
+}
+
+h1 { color:yellow; }
+
+.container {
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:#141414;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #333;
+}
+
+.big {
+  font-size:30px;
+  color:yellow;
+  font-weight:bold;
+}
+
+button {
+  background:yellow;
+  padding:10px;
+  border:none;
+  width:100%;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ADMIN DASHBOARD</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <div class="big" id="total">0</div>
+  Total Members
+</div>
+
+<div class="card">
+  <div class="big" id="basic">0</div>
+  Basic Members
+</div>
+
+<div class="card">
+  <div class="big" id="pro">0</div>
+  Pro Members
+</div>
+
+<div class="card">
+  <div class="big" id="vip">0</div>
+  VIP Members
+</div>
+
+<div class="card">
+  <h3>Refresh Data</h3>
+  <button onclick="load()">Load System Data</button>
+</div>
+
+</div>
+
+<script>
+function load(){
+  let keys = Object.keys(localStorage);
+
+  let total = 0, basic=0, pro=0, vip=0;
+
+  keys.forEach(k=>{
+    if(k.includes("_member")){
+      total++;
+      let user = k.replace("_member","");
+      let plan = localStorage.getItem(user+"_plan");
+
+      if(plan==="Basic") basic++;
+      if(plan==="Pro") pro++;
+      if(plan==="VIP") vip++;
+    }
+  });
+
+  document.getElementById("total").innerText = total;
+  document.getElementById("basic").innerText = basic;
+  document.getElementById("pro").innerText = pro;
+  document.getElementById("vip").innerText = vip;
+}
+</script>
+
+</body>
+</html>
